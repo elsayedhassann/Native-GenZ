@@ -1,8 +1,9 @@
 <?php
 session_start();
 require_once('classes.php');
-if (empty($user = unserialize($_SESSION["user"]))) {
+if (empty($user = current_user())) {
   header("location:index.php?msg=noAuth");
+  exit;
 }?>
 <!DOCTYPE html>
 <html lang="en">
@@ -22,7 +23,7 @@ if (empty($user = unserialize($_SESSION["user"]))) {
         <div class="nav-bar">
             <div class="nv">
                 <div class="menu">
-                    <div><i onclick="toggleDropdown()"><img src="<?php if (!empty($user->img)) echo $user->img;
+                    <div><i onclick="toggleDropdown()"><img src="<?php if (!empty($user->img)) echo e($user->img);
                                         else echo "IMGS/userico.png" ?>" class="PicUser"></i>
                         <div class="profile-dropdown">
                             <div class="dropdown" id="dropdown">

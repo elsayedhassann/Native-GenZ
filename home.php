@@ -4,7 +4,7 @@ require_once('header.php');
     <link rel="stylesheet" href="assets/CSS/style.css">
 
     <div class="logo1">
-        <span href="depart.php?depart=" class="text1" style="text-transform: capitalize;">Welcome <?= $user->first_name ?> to GenZ<img src="IMGS/Genz_logo.png" alt="Profile"
+        <span href="depart.php?depart=" class="text1" style="text-transform: capitalize;">Welcome <?= e($user->first_name) ?> to GenZ<img src="IMGS/Genz_logo.png" alt="Profile"
                 class="logo-pic"></a>
     </div>
     <span class="text_main">All professional services to develop your business</span>

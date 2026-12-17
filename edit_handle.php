@@ -1,35 +1,42 @@
 <?php
 session_start();
 require_once("classes.php");
-if (empty($user = unserialize($_SESSION["user"]))) {
+
+$user = current_user();
+if (empty($user) || $_SERVER["REQUEST_METHOD"] !== "POST") {
     header("location:index.php?msg=noAuth");
     exit();
 }
-$old_first_name = $user->first_name;
-$old_last_name = $user->last_name;
-$old_status = $user->status;
-$old_information = $user->information;
-$old_image = $user->img;
-$first_name = !empty(trim($_REQUEST["first_name"])) ? strip_tags(trim($_REQUEST["first_name"])) : $old_first_name;
-$last_name = !empty(trim($_REQUEST["last_name"])) ? strip_tags(trim($_REQUEST["last_name"])) : $old_last_name;
-$status = !empty(trim($_REQUEST["status"])) ? strip_tags(trim($_REQUEST["status"])) : $old_status;
-$information = !empty(trim($_REQUEST["information"])) ? strip_tags(trim($_REQUEST["information"])) : $old_information;
-$password = strip_tags($_REQUEST["pw"]);
-$confirmation_password = strip_tags($_REQUEST["pc"]);
+
+$pick = function (string $key, $old) {
+    $value = trim($_POST[$key] ?? '');
+    return $value !== '' ? $value : $old;
+};
+$first_name = $pick("first_name", $user->first_name);
+$last_name = $pick("last_name", $user->last_name);
+$status = $pick("status", $user->status);
+$information = $pick("information", $user->information);
+
+$password = $_POST["pw"] ?? '';
+$confirmation = $_POST["pc"] ?? '';
+if ($password !== '' && ($password !== $confirmation || strlen($password) < 8)) {
+    header("location:portfolio.php?msg=edit_failed");
+    exit();
+}
+
+$imgname = $user->img;
 if (!empty($_FILES["image"]["name"])) {
-    $imgname = "IMGS/users/" . $_FILES["image"]["name"];
-    move_uploaded_file($_FILES["image"]["tmp_name"], $imgname);
-} else {
-    $imgname = $old_image;
+    $saved = save_uploaded_image($_FILES["image"], "IMGS/users");
+    if ($saved !== null) {
+        $imgname = $saved;
+    }
 }
 $result = user::edit($imgname, $first_name, $last_name, $status, $information, $password, $user->user_id);
 
 if ($result) {
-    $updatedUser = user::get_by_id($user->user_id);
-    $_SESSION["user"] = serialize($updatedUser);
+    $_SESSION["user"] = serialize(user::get_by_id($user->user_id));
     header("location:portfolio.php?msg=done_edit");
-    exit();
 } else {
     header("location:portfolio.php?msg=edit_failed");
-    exit();
 }
+exit();

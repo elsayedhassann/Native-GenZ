@@ -1,10 +1,7 @@
 <link rel="stylesheet" href="find_one.css" />
 <?php
 require_once('header.php');
-if (isset($_GET['keyword'])) {
-    $keyword=$_GET['keyword'];
-    $projects = $user->search($keyword);
-}
+$projects = isset($_GET['keyword']) ? $user->search((string) $_GET['keyword']) : [];
 ?>
 <div class="container">
   <h1 style="text-transform: capitalize;">search about <?php
@@ -20,25 +17,25 @@ if (isset($_GET['keyword'])) {
     <div class="scard">
       <div class="label">
         <div class="usercom">
-          <p style="font-size: x-small;"><i class="bx bx-time time"></i>from <?= $project["created_at"] ?></p>
+          <p style="font-size: x-small;"><i class="bx bx-time time"></i>from <?= e($project["created_at"]) ?></p>
           <p class="image-name" style="text-transform: capitalize; font-size: x-large;font-weight: 800;">
-            <?= $project["first_name"] ?? "Unknown" ?> <?= $project["last_name"] ?? "" ?>
-            <img src="<?= !empty($project["img"]) ? $project["img"] : 'IMGS/userico.png' ?>" class="PicUser2">
+            <?= e($project["first_name"] ?? "Unknown") ?> <?= e($project["last_name"] ?? "") ?>
+            <img src="<?= !empty($project["img"]) ? e($project["img"]) : 'IMGS/userico.png' ?>" class="PicUser2">
           </p>
         </div>
-        <h2 for="title" style="text-align: center;text-transform: capitalize;"><?= $project["title"] ?></h2>
+        <h2 for="title" style="text-align: center;text-transform: capitalize;"><?= e($project["title"]) ?></h2>
         <p class="content">
           <div class="doublesub">
-            <p><i class="bx bx-money"></i>Price <?= $project["price"] ?></p>
-            <p><i class="bx bx-layer"></i>Experince <?= $project["experince"] ?></p>
+            <p><i class="bx bx-money"></i>Price <?= e($project["price"]) ?></p>
+            <p><i class="bx bx-layer"></i>Experince <?= e($project["experince"]) ?></p>
           </div>
           <hr>
-          <?= $project["descripe"] ?>
+          <?= e($project["descripe"]) ?>
           <hr>
         </p>
         <form action="store_comment.php" method="post">
           <input type="text" id="content" name="content" class="Tcomment" placeholder="Type comment..." />
-          <input type="hidden" name="project_id" value="<?= $project["project_id"] ?>" />
+          <input type="hidden" name="project_id" value="<?= e($project["project_id"]) ?>" />
           <button type="submit" class="bcomment">+ Add Comment</button>
         </form>
         <?php
@@ -48,15 +45,15 @@ if (isset($_GET['keyword'])) {
           <div class="card mb-4" id="comcard">
             <div class="card-body">
               <div class="usercom">
-                <p style="font-size: x-small;"><?= $comment["created_at"] ?></p>
+                <p style="font-size: x-small;"><?= e($comment["created_at"]) ?></p>
                 <div class="subusercom">
                   <p style="text-transform: capitalize; font-size: x-large;font-weight: 800;">
-                    <?= $comment["first_name"] ?>
+                    <?= e($comment["first_name"]) ?>
                   </p>
-                  <img src="<?= !empty($comment["img"]) ? $comment["img"] : 'IMGS/userico.png' ?>" width="25" height="25" />
+                  <img src="<?= !empty($comment["img"]) ? e($comment["img"]) : 'IMGS/userico.png' ?>" width="25" height="25" />
                 </div>
               </div>
-              <p style="font-size: larger;"><?= $comment["content"] ?></p>
+              <p style="font-size: larger;"><?= e($comment["content"]) ?></p>
             </div>
           </div>
         <?php endforeach; ?>
@@ -67,8 +64,8 @@ if (isset($_GET['keyword'])) {
     <div class="scard">
       <div class="label">
         <p class="image-name" style="text-transform: capitalize; font-size: x-large;font-weight: 800;">
-          <?= $project["first_name"] ?> <?= $project["last_name"] ?>
-          <img src="<?= !empty($project["img"]) ? $project["img"] : 'IMGS/userico.png' ?>" class="PicUser2">
+          <?= e($project["first_name"]) ?> <?= e($project["last_name"]) ?>
+          <img src="<?= !empty($project["img"]) ? e($project["img"]) : 'IMGS/userico.png' ?>" class="PicUser2">
         </p>
         <p style="font-style: italic;">User profile found in search results</p>
       </div>
