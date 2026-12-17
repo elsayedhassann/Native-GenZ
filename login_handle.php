@@ -1,31 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>handle</title>
-</head>
-<body>
-    <?php
-    session_start();
-    $email= filter_var( $_REQUEST["email"], FILTER_SANITIZE_EMAIL);
-if (!empty($email)&& !empty($_REQUEST["password"])) {
-    require_once("classes.php");
-   $user=  user::login($email,md5($_REQUEST["password"])); 
-   if (!empty($user)) {
-    $_SESSION["user"]= serialize($user);
-    if ($user->role=="job_seeker") {
-        header("location:home.php");
-    }elseif ($user->role=="hire") {
-        header("location:home.php");
-    }
-   }else {
-    header("location:index.php?msg2=no_user");
-   }
+<?php
+session_start();
 
-}else {
+$email = filter_var($_POST["email"] ?? '', FILTER_SANITIZE_EMAIL);
+$password = $_POST["password"] ?? '';
+
+if ($_SERVER["REQUEST_METHOD"] === "POST" && !empty($email) && $password !== '') {
+    require_once("classes.php");
+    // plain password is passed in; verification happens in user::login()
+    $user = user::login($email, $password);
+    if (!empty($user)) {
+        session_regenerate_id(true); // prevent session fixation
+        $_SESSION["user"] = serialize($user);
+        header("location:home.php");
+    } else {
+        header("location:index.php?msg2=no_user");
+    }
+} else {
     header("location:index.php?msg2=some error");
 }
-
-?>
-</body>
+exit;

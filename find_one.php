@@ -12,24 +12,24 @@ $projects = $user->home_projects();
     <div class="scard">
       <div class="label">
         <div class="usercom">
-          <p style="font-size: x-small;"><i class="bx bx-time time"></i>from <?= $project["created_at"] ?></p>
-            <a style="text-decoration: none;color: black;" href="Portfolio.php?user_id=<?= $project["user_id"] ?>"><p class="image-name"style="text-transform: capitalize; font-size: x-large;font-weight: 800; "><?=$project["owner_first_name"] ?> <?= $project["owner_last_name"] ?><img src="<?php if (!empty($project["owner_img"])) echo $project["owner_img"];
+          <p style="font-size: x-small;"><i class="bx bx-time time"></i>from <?= e($project["created_at"]) ?></p>
+            <a style="text-decoration: none;color: black;" href="Portfolio.php?user_id=<?= e($project["user_id"]) ?>"><p class="image-name"style="text-transform: capitalize; font-size: x-large;font-weight: 800; "><?= e($project["owner_first_name"]) ?> <?= e($project["owner_last_name"]) ?><img src="<?php if (!empty($project["owner_img"])) echo e($project["owner_img"]);
                           else echo "IMGS/userico.png" ?>" class="PicUser2"></p></a>
         </div>
-        <h2 for="title" style="text-align: center;text-transform: capitalize;"><?= $project["title"] ?> </h2>
+        <h2 for="title" style="text-align: center;text-transform: capitalize;"><?= e($project["title"]) ?> </h2>
         <p class="content">
           <div class="doublesub">
-            <p><i class="bx bxl-codepen "></i>Depart <?= $project["depart"] ?></p>
-            <p><i class="bx bx-money"></i>Price <?= $project["price"] ?></p>
-            <p><i class="bx bx-layer"></i>Experince <?= $project["experince"] ?></p>
+            <p><i class="bx bxl-codepen "></i>Depart <?= e($project["depart"]) ?></p>
+            <p><i class="bx bx-money"></i>Price <?= e($project["price"]) ?></p>
+            <p><i class="bx bx-layer"></i>Experince <?= e($project["experince"]) ?></p>
           </div>
           <hr>
-          <?= $project["descripe"] ?>
+          <?= e($project["descripe"]) ?>
           <hr>
         </p>
         <form action="store_comment.php" method="post">
           <input type="text" id="content" name="content" class="Tcomment" placeholder="Type comment..." />
-          <input type="hidden" name="project_id" value="<?= $project["project_id"] ?>" />
+          <input type="hidden" name="project_id" value="<?= e($project["project_id"]) ?>" />
           <button type="submit" for="content" class="bcomment">+ Add Comment</button>
         </form>
         <?php
@@ -40,11 +40,11 @@ $projects = $user->home_projects();
             <div class="card-body">
               <div class="d-flex justify-content-between">
                 <div class="usercom">
-                  <p style="font-size: x-small;"><?= $comment["created_at"] ?></p>
+                  <p style="font-size: x-small;"><?= e($comment["created_at"]) ?></p>
                   <div class="subusercom">
 
-                    <a style="text-decoration: none;color: black;" href="Portfolio.php?user_id=<?= $comment["user_id"] ?>" ><p style="text-transform: capitalize; font-size: x-large;font-weight: 800; "><?= $comment["first_name"] ?></p></a>
-                    <img src="<?php if (!empty($comment["img"])) echo $comment["img"];
+                    <a style="text-decoration: none;color: black;" href="Portfolio.php?user_id=<?= e($comment["user_id"]) ?>" ><p style="text-transform: capitalize; font-size: x-large;font-weight: 800; "><?= e($comment["first_name"]) ?></p></a>
+                    <img src="<?php if (!empty($comment["img"])) echo e($comment["img"]);
                              else echo "IMGS/userico.png" ?>" alt="" width="25"
                       height="25" />
                   </div>
@@ -52,7 +52,7 @@ $projects = $user->home_projects();
                 </div>
 
               </div>
-              <p style="font-size: larger;"><?= $comment["content"] ?></p>
+              <p style="font-size: larger;"><?= e($comment["content"]) ?></p>
 
             </div>
           </div>

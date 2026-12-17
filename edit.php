@@ -5,7 +5,7 @@ require_once('header.php');
 
 <div class="mainCont">
   <form class="container" method="post" action="edit_handle.php" enctype="multipart/form-data">
-  <img src="<?php if (!empty($user->img)) echo $user->img;
+  <img src="<?php if (!empty($user->img)) echo e($user->img);
             else echo "IMGS/userico.png" ?>"id="ch-img">
   <input type="file" name="image">
   <label for="first_name">First name <input type="text" name="first_name"></label>

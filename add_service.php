@@ -46,7 +46,7 @@ require_once('header.php');
         <input type="number" name="price" placeholder="Add price">
         <small style="color: red; font-size: 10px;">by dollar$</small>
        </div>
-       <input type="hidden" name="user_id" id="<?=$user->user_id?>">
+       <input type="hidden" name="user_id" id="<?= e($user->user_id) ?>">
        <input type="submit" value="ADD" class="button" >
 </form>
     <p id="ded" class="txt">@Developed by GenZ Team ^_^</p>
